@@ -114,7 +114,7 @@ bottom-right tile. Subsequent bytes are the tile indexes to display on screen.
         OUT  (41H),A
 ```
 
-The write pointer automtically increments after each write and wraps to the
+The write pointer automatically increments after each write and wraps to the
 beginning after the last tile index is written.
 
 **0EH - Write to tiles bitmap area**
@@ -141,7 +141,7 @@ with 0000H corresponding to tile index 0, 0040H to tile index 1, etc.
         OUT  (41H),A
 ```
 
-The write pointer automticallt increments after each write and wraps to the
+The write pointer automatically increments after each write and wraps to the
 beginning after the last pixel of the last bitmap is written.
 
 The actual index pointers can be set with commands **06H** for tiles and **07H** for sprites.
@@ -150,7 +150,7 @@ The actual index pointers can be set with commands **06H** for tiles and **07H**
 
 Port **43H** is used to synchronize the program execution to the display frame frequency.
 Writing to this I/O port (any value) causes the WAIT line of the Z80 processor
-to be pulled low to halt the instruction execution until the end of the current frame,
+to be pulled low to pause the program execution until the end of the current frame,
 then it is released and the program execution is resumed.
 
 ```
