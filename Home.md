@@ -22,3 +22,12 @@ if the default serial port is not correct it can be specified on the command lin
 If you have a stand alone eeprom program it is possible to generate the .binary file with the command:
 
 `propeller-load -s firmware.elf`
+
+### Code Examples
+
+Some examples are available on my [Z80 Apps](https://github.com/maccasoft/z80-apps) repository.
+
+ * **PATTERN.ASM**  
+   TV test pattern display.  
+ * **SPRITE.ASM**  
+   Sprite animation demo.  
