@@ -9,19 +9,19 @@ The x and y coordinate values are 9 bits wide to allow sprites to be placed in e
 Examples:
 
 ```
-+------------------------------------------------------------------------------------+
-|       X        |       Y        |     Flags      |                                 |
-|----------------+----------------+----------------+---------------------------------|
-| 00000000 (00H) | 00000000 (00H) | 00000000 (00H) | Top-left corner                 |
-|----------------+----------------+----------------+---------------------------------|
-| 11111100 (FCH) | 01111000 (78H) | 00000001 (01H) | Half out of the left side       |
-|----------------+----------------+----------------+---------------------------------|
-| 00111100 (3CH) | 01111000 (78H) | 00000001 (01H) | Half out of the right side side |
-|----------------+----------------+----------------+---------------------------------|
-| 10100000 (A0H) | 11111100 (FCH) | 00000010 (02H) | Half out of the top side        |
-|----------------+----------------+----------------+---------------------------------|
-| 10100000 (A0H) | 11101100 (ECH) | 00000000 (00H) | Half out of the bottom side     |
-+------------------------------------------------------------------------------------+
++-----------------------------------------------------+
+|  X  |  Y  | Flags |                                 |
+|-----+-----+-------+---------------------------------|
+| 00H | 00H |  00H  | Top-left corner                 |
+|-----+-----+-------+---------------------------------|
+| FCH | 78H |  01H  | Half out of the left side       |
+|-----+-----+-------+---------------------------------|
+| 3CH | 78H |  01H  | Half out of the right side side |
+|-----+-----+-------+---------------------------------|
+| A0H | FCH |  02H  | Half out of the top side        |
+|-----+-----+-------+---------------------------------|
+| A0H | ECH |  00H  | Half out of the bottom side     |
++-----------------------------------------------------+
 ```
 
 The following code can be used to convert plain coordinates into sprite-data values:
@@ -50,9 +50,9 @@ YPOS        .DW     0               ; -32 to 240
 
 **Flags**
 
-Bit 7-6 defines the sprite width in number of tiles, where 00=1, 01=2, 10=3 and 11=4 tiles.
+ * Bit 7-6 defines the sprite width in number of tiles, where 00=1, 01=2, 10=3 and 11=4 tiles.
 
-Bit 5-4 defines the sprite height in number of tiles, where 00=1, 01=2, 10=3 and 11=4 tiles.
+ * Bit 5-4 defines the sprite height in number of tiles, where 00=1, 01=2, 10=3 and 11=4 tiles.
 
 Examples:
 
@@ -68,22 +68,22 @@ Examples:
 +---------------------------------+
 ```
 
-Bit 3 indicates, if set to 1, that the sprite is displayed flipped vertically (the top pixels are displayed at bottom).
+ * Bit 3 indicates, if set to 1, that the sprite is displayed flipped vertically (the top pixels are displayed at bottom).
 
-Bit 2 indicates, if set to 1, that the sprite is displayed horizontally mirrored (left pixels column is displayed right).
+ * Bit 2 indicates, if set to 1, that the sprite is displayed horizontally mirrored (left pixels column is displayed right).
 
-Bit 1 is the 9th bit of the y coordinate.
+ * Bit 1 is the 9th bit of the y coordinate.
 
-Bit 0 is the 9th bit of the x coordinate.
+ * Bit 0 is the 9th bit of the x coordinate.
 
 Examples:
 
  * 01100000 = 2x3 tiles, normal display  
 ![Jean Normal](jean_normal.png)
 
- * 01101000 = 2x3 tiles, vertical flip  
-![Jean Vertical Flip](jean_flip_vertical.png)
-
  * 01100100 = 2x3 tiles, horizontal mirror  
 ![Jean Horizontal Mirror](jean_flip_horizontal.png)
+
+ * 01101000 = 2x3 tiles, vertical flip  
+![Jean Vertical Flip](jean_flip_vertical.png)
 
