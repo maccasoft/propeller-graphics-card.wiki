@@ -78,12 +78,12 @@ Bit 0 is the 9th bit of the x coordinate.
 
 Examples:
 
- * 01100000 = 2x3 tiles, normal display
+ * 01100000 = 2x3 tiles, normal display  
 ![Jean Normal](jean_normal.png)
 
- * 01101000 = 2x3 tiles, vertical flip
+ * 01101000 = 2x3 tiles, vertical flip  
 ![Jean Vertical Flip](jean_flip_vertical.png)
 
- * 01100100 = 2x3 tiles, horizontal mirror
+ * 01100100 = 2x3 tiles, horizontal mirror  
 ![Jean Horizontal Mirror](jean_flip_horizontal.png)
 
