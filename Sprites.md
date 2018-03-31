@@ -87,3 +87,16 @@ Examples:
  * 68H = 01101000 = 2x3 tiles, vertical flip  
 ![Jean Vertical Flip](jean_flip_vertical.png)
 
+**Tile display mapping**
+
+When a sprite requires more than one tile to display, each tile is read sequentially from top to bottom and left to right starting from the index specified with the sprite data.
+
+Examples:
+
+3x2 tiles (24x16 pixels):
+
+![sprite-map-horizontal](sprite-map-horizontal.png)
+
+2x3 tiles (16x24 pixels):
+
+![sprite-map-vertical](sprite-map-vertical.png)
