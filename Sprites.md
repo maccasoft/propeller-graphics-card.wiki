@@ -95,8 +95,8 @@ Examples:
 
 3x2 tiles (24x16 pixels):
 
-![sprite-map-horizontal](sprite-map-horizontal.png)
+![sprites-map-horizontal](sprites-map-horizontal.png)
 
 2x3 tiles (16x24 pixels):
 
-![sprite-map-vertical](sprite-map-vertical.png)
+![sprites-map-vertical](sprites-map-vertical.png)
