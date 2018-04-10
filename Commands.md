@@ -9,12 +9,64 @@ The following commands are implemented in the current firmware.
 
 **00H - Set Video Mode**
 
-Resets the video card and sets mode 1 (320x240).
-No additional data is required.
+Resets the video card and sets the selected mode.
+
+The byte sent to the data port selects the video mode:
+
+ * **00H** - Mode 1 320x240  
+ * **01H** - Mode 2 256x192  
+ * **02H** - Mode 3 256x224  
 
 ```
-        XOR   A
+        LD   A,00H
         OUT  (40H),A
+        LD   A,01H      ; Mode 1 256x192
+        OUT  (40H),A
+```
+
+Additional flags can be set by ORing the following values to
+the selected video mode:
+
+ * **80H** - Doubles the horziontal video ram tiles  
+ * **40H** - Doubles the vertical video ram tiles  
+
+
+**03H - Set orizontal scroll position**
+
+Sets the number of pixels to scroll the screen in the horizontal direction.
+
+The low order byte and the high order byte of the 16 bit pixels count needs
+to be sent to the data port. Valid values depends on the selected video mode
+and flags:
+
+```
++------+-------|------+-------|------+-------+------+-------+
+| Mode | Range | Mode | Range | Mode | Range | Mode | Range |
+|------+-------|------+-------|------+-------|------+-------|
+|  00H | 0-319 |  40H | 0-319 |  80H | 0-639 |  C0H | 0-639 |
+|  01H | 0-255 |  41H | 0-255 |  81H | 0-511 |  C1H | 0-511 |
+|  02H | 0-255 |  42H | 0-255 |  82H | 0-511 |  C2H | 0-511 |
++------+-------|------+-------|------+-------+------+-------+
+
+```
+
+**04H - Set vertical scroll position**
+
+Sets the number of pixels to scroll the screen in the vertical direction.
+
+The low order byte and the high order byte of the 16 bit pixels count needs
+to be sent to the data port. Valid values depends on the selected video mode
+and flags:
+
+```
++------+-------|------+-------|------+-------+------+-------+
+| Mode | Range | Mode | Range | Mode | Range | Mode | Range |
+|------+-------|------+-------|------+-------|------+-------|
+|  00H | 0-239 |  40H | 0-479 |  80H | 0-239 |  C0H | 0-479 |
+|  01H | 0-191 |  41H | 0-383 |  81H | 0-191 |  C1H | 0-383 |
+|  02H | 0-223 |  42H | 0-447 |  82H | 0-223 |  C2H | 0-447 |
++------+-------|------+-------|------+-------+------+-------+
+
 ```
 
 **06H - Set tiles bitmap pointer**
@@ -25,7 +77,7 @@ bytes after, etc. each tile is 64 bytes.
 
 ![Pointers](pointers.png)
 
-The low order byte and the high address byte of the 16 bit address needs to
+The low order byte and the high order byte of the 16 bit address needs to
 be sent to the data port. The address is the logical offset from the start of
 the tile bitmap area.
 
@@ -46,7 +98,7 @@ located 64 bytes after, etc. each tile is 64 bytes.
 
 ![Pointers](pointers.png)
 
-The low order byte and the high address byte of the 16 bit address needs to
+The low order byte and the high order byte of the 16 bit address needs to
 be sent to the data port. The address is the logical offset from the start of
 the tile bitmap area.
 
@@ -156,4 +208,3 @@ then it is released and the program execution is resumed.
 ```
         OUT  (43H),A
 ```
-
