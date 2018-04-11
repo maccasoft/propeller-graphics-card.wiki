@@ -11,16 +11,19 @@ The following commands are implemented in the current firmware.
 
 Resets the video card and sets the selected mode.
 
-The byte sent to the data port selects the video mode:
+The first byte sent to the data port selects the video mode:
 
- * **00H** - Mode 1 320x240  
- * **01H** - Mode 2 256x192  
- * **02H** - Mode 3 256x224  
+ * **00H** - Mode 1 = 320x240  
+ * **01H** - Mode 2 = 256x192  
+ * **02H** - Mode 3 = 256x224  
 
 ```
         LD   A,00H
         OUT  (40H),A
-        LD   A,01H      ; Mode 1 256x192
+        LD   A,01H      ; Mode 2 256x192
+        OUT  (40H),A
+        XOR  A          ; Overlay disabled
+        OUT  (40H),A
         OUT  (40H),A
 ```
 
@@ -30,6 +33,30 @@ the selected video mode:
  * **80H** - Doubles the horziontal video ram tiles  
  * **40H** - Doubles the vertical video ram tiles  
 
+```
+        LD   A,00H
+        OUT  (40H),A
+        LD   A,81H      ; Mode 2 256x192 with double horizontal video ram tiles (64x24)
+        OUT  (40H),A
+        XOR  A          ; Overlay disabled
+        OUT  (40H),A
+        OUT  (40H),A
+```
+
+The second byte sent to the data port enables the top overlay rows display. Bits 3-0 defines the number of rows, bits 4-7 defines the starting row from top. A value of 00h disables the top overlay display.
+
+The third byte sent to the data port enables the bottom overlay rows display. Bits 3-0 defines the number of rows, bits 4-7 defines the starting row from bottom. A value of 00h disables the bottom overlay display.
+
+```
+        LD   A,00H
+        OUT  (40H),A
+        LD   A,00H      ; Mode 1 320x240
+        OUT  (40H),A
+        LD   A,12H      ; Display 2 overlay rows starting from row 1
+        OUT  (40H),A
+        LD   A,22H      ; Display 2 overlay rows starting from row 26
+        OUT  (40H),A
+```
 
 **03H - Set orizontal scroll position**
 
