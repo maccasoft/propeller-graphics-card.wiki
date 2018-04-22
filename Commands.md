@@ -13,9 +13,12 @@ Resets the video card and sets the selected mode.
 
 The first byte sent to the data port selects the video mode:
 
- * **00H** - Mode 1 = 320x240  
- * **01H** - Mode 2 = 256x192  
- * **02H** - Mode 3 = 256x224  
+ * **00H** - Mode 1 = 320x240 (40x30 Tiles)  
+ * **01H** - Mode 2 = 256x192 (32x24 Tiles)  
+ * **02H** - Mode 3 = 256x224 (32x28 Tiles)  
+ * **03H** - Mode 4 = 320x240 (Bitmap 3BPP)  
+ * **04H** - Mode 5 = 256x192 (Bitmap 4BPP)  
+ * **05H** - Mode 6 = 256x224 (Bitmap 4BPP)
 
 ```
         LD   A,00H
@@ -27,7 +30,7 @@ The first byte sent to the data port selects the video mode:
         OUT  (40H),A
 ```
 
-Additional flags can be set by ORing the following values to
+Tile modes (00H-02H) can specify additional flags by ORing the following values to
 the selected video mode:
 
  * **80H** - Doubles the horziontal video ram tiles  
@@ -57,6 +60,12 @@ The third byte sent to the data port enables the bottom overlay rows display. Bi
         LD   A,22H      ; Display 2 overlay rows starting from row 26
         OUT  (40H),A
 ```
+
+Bitmap modes (03H-05H) can't display overlay rows and these bytes must be set to 0.
+
+### Tile mode commands
+
+The following commands can be used when the tile graphics modes are selected.
 
 **03H - Set orizontal scroll position**
 
@@ -224,6 +233,110 @@ The write pointer automatically increments after each write and wraps to the
 beginning after the last pixel of the last bitmap is written.
 
 The actual index pointers can be set with commands **06H** for tiles and **07H** for sprites.
+
+### Bitmap mode commands
+
+The following commands can be used when bitmap modes are selected.
+
+**01H - Set pixel**
+
+Draw a single pixel on screen given the x and y coordinates and the color index.
+The command requires 3 bytes on the data port for each pixel to display.
+
+```
+        LD    A,01H
+        OUT  (40H),A
+        LD    A,00H    ; Y coordinate
+        OUT  (41H),A
+        LD    A,00H    ; X coordinate
+        OUT  (41H),A
+        LD    A,07H    ; Color index
+        OUT  (41H),A
+```
+
+To allow X coordinates to reach the full range of horizontal pixels when in 320 pixels
+mode, bit 7 of the color index byte is also used as the 9th bit of the X coordinate value:
+
+```
+        LD    A,01H
+        OUT  (40H),A
+        LD    A,00H    ; Y coordinate
+        OUT  (41H),A
+        LD    A,00H    ; X coordinate
+        OUT  (41H),A
+        LD    A,87H    ; Color index + 8th bit of X coordinate
+        OUT  (41H),A
+```
+
+The command remains active until a different command is sent.
+
+**09H - Clear screen**
+
+Clear the whole screen with color index 0.
+
+```
+        LD    A,09H
+        OUT  (40H),A
+```
+
+**0BH - Write palette**
+
+Writes to the colors palette.
+
+The first byte sent to the data port is the color index to write in the range
+0-7 for 3bpp modes and 0-15 for 4bpp modes. Subsequent bytes are the RGB color values
+to write to the palette.
+
+```
+        LD    A,0BH
+        OUT  (40H),A
+        LD    A,00H    ; First color index
+        OUT  (41H),A
+        LD    A,F0H    ; RGB color
+        OUT  (41H),A
+```
+
+The color index is automatically increment after each RGB value is written and
+wraps after the highest allowed index is written.
+
+**0DH - Raw bitmap write**
+
+Starts writing to the raw bitmap video ram area.
+
+The first two bytes sent to the data port are the low order and high order
+bytes of a 16 bit address offset from the beginning of the bitmap area.
+
+```
+        LD    A,0DH
+        OUT  (40H),A
+        LD    A,00H    ; Low order byte
+        OUT  (41H),A
+        LD    A,00H    ; High order byte
+        OUT  (41H),A
+
+        LD    A,01H    ; Pixel index values
+        OUT  (41H),A
+        LD    A,02H
+        OUT  (41H),A
+```
+
+The raw bitmap area organization depends on the selected video mode.
+
+With the 320x240 3bpp mode a group of 5 consecutive pixels are packed in a 16-bit word
+starting from bit 0.
+
+![3BPP Pixel Pack](pixels-3bpp.png)
+
+When writing to the raw bitmap area the LSB must be sent first, followed by the MSB.
+Bit 15 must be set to 0.
+
+With the 256x192 and 256x224 4bpp modes each byte specify the index value of 2
+consecutive pixels.
+
+![4BPP Pixel Pack](pixels-4bpp.png)
+
+The write pointer automatically increments after each write and wraps to the
+beginning after the last tile index is written.
 
 ### Frame synchronization
 
